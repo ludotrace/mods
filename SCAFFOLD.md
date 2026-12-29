@@ -67,7 +67,7 @@ and must never be violated by the mod.
   events_file = "lt_witcher3_events.jsonl"
   ```
 - Core must have `GAME_ID` registered before lt-client can upload sessions for it.
-  Flag this as a backend prerequisite in CLAUDE.md.
+  Flag this as a backend prerequisite in AGENTS.md.
 
 ---
 
@@ -149,7 +149,7 @@ For each: name, trigger, payload fields, coaching rationale.
 
 ## Phase 2 — Decisions log
 
-Before generating files, write a short decisions log. This gets summarised into CLAUDE.md.
+Before generating files, write a short decisions log. This gets summarised into AGENTS.md.
 
 ```
 APPROACH:       <chosen approach and why>
@@ -168,9 +168,11 @@ PREREQS:        <backend tasks — Core game_id registration, etc.>
 
 Produce exactly these files. No more, no less.
 
-### 3.1 `<game_id>/CLAUDE.md`
+### 3.1 `<game_id>/AGENTS.md` and `<game_id>/CLAUDE.md`
 
-Living context document. Follow this structure exactly:
+`AGENTS.md` is the living context document, read by any coding agent. `CLAUDE.md` holds
+the single line `@AGENTS.md`, so Claude Code loads the same file. Follow this structure
+exactly for `AGENTS.md`:
 
 ```markdown
 # <GAME_NAME> LudoTrace Mod
@@ -245,7 +247,7 @@ Skeleton implementation. Must include:
 | Language | Project file |
 |----------|-------------|
 | C# (SMAPI) | `<ModName>.csproj` + `manifest.json` |
-| Papyrus | No project file; build documented in CLAUDE.md and Makefile |
+| Papyrus | No project file; build documented in AGENTS.md and Makefile |
 | Python | `pyproject.toml` |
 | Lua | mod descriptor JSON (game-specific format) |
 | JavaScript | `package.json` |
@@ -471,7 +473,7 @@ After that, `upload-action` handles subsequent versions.
 
 **Org publishing:**
 All mods live under the `ludotrace` GitHub org (`github.com/ludotrace/<game_id>`).
-Each repo is public. The README is the public face; the CLAUDE.md is the internal face.
+Each repo is public. The README is the public face; the AGENTS.md is the internal face.
 
 ---
 
@@ -513,9 +515,9 @@ From `SPEC.md` and the client integration contract above:
 
 The scaffold is complete when:
 
-- [ ] `CLAUDE.md` answers every question a new contributor would have without reading code
-- [ ] `CLAUDE.md` includes the exact lt-client `config.toml` entry the user needs
-- [ ] `CLAUDE.md` lists Core game registry registration as a backend prerequisite
+- [ ] `AGENTS.md` answers every question a new contributor would have without reading code
+- [ ] `AGENTS.md` includes the exact lt-client `config.toml` entry the user needs
+- [ ] `AGENTS.md` lists Core game registry registration as a backend prerequisite
 - [ ] The skeleton compiles / runs without errors
 - [ ] `make build`, `make run`, `make release` are all defined (stubs allowed for run/release)
 - [ ] `VERSION` file exists and its value appears in the build output
