@@ -1,6 +1,6 @@
 # AGENTS.md — LudoTrace Mods Spec
 
-Canonical instructions for this repo. `CLAUDE.md` points here.
+Canonical instructions for this repo. `CLAUDE.md` imports it.
 
 ## What this is
 
@@ -84,6 +84,9 @@ named `mod-spec` — pass `--repo ludotrace/mods` when running outside a clone.
 
 Issues and PRs both via `gh`. All changes go through a branch + PR, never directly to `main`.
 Branch naming: `<type>/<short-description>`.
+Write `Resolves #N` only for an issue the PR fully resolves; for anything less write
+`Part of #N`. Give every issue one type label when you file it: `bug`, `enhancement`,
+`documentation`, or `question`.
 
 External contributors adding a mod for a new game open a PR against the supported-games table
 in `README.md`.
